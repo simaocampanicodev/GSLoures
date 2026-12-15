@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja · GS Loures</title>
+  <meta name="description" content="As camisolas 26/27 do Grupo Sportivo de Loures: a principal bipartida preta e amarela e a alternativa roxa. Pedido de reserva à secretaria do clube.">
+  <meta name="theme-color" content="#f2f0e9">
+  <link rel="icon" href="assets/img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="loja">
+<main id="main">
+  <section class="shop-hero mono-bg">
+    <div class="wrap">
+      <span class="label">Equipamentos oficiais · Playoff · época 2026/27</span>
+      <h1 class="display h1">A <span class="mark"><span>loja</span></span></h1>
+      <p class="lead">Pele nova, a mesma ambição. Escolhe a camisola, o tamanho e o teu nome nas costas, e envia o pedido. A secretaria confirma o preço e a entrega.</p>
+    </div>
+    <img class="page-crest" src="assets/img/emblema.svg" alt="">
+  </section>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar camisolas">
+        <button class="chip" data-filter="all" aria-pressed="true">Tudo <small>2</small></button>
+        <button class="chip" data-filter="principal" aria-pressed="false">Principal <small>1</small></button>
+        <button class="chip" data-filter="alternativa" aria-pressed="false">Alternativa <small>1</small></button>
+      </div>
+      <span class="updated"><i></i>Preço sob consulta</span>
+    </div>
+  </div>
+
+  <section class="shop-results">
+    <div class="wrap">
+      <p class="results-count" id="resultsCount"></p>
+      <div class="grid-products grid-products--2 reveal-stagger" id="shopGrid"></div>
+
+      <div class="how reveal">
+        <div><b>01</b><p>Escolhe a camisola, o tamanho e, se quiseres, o nome e o número nas costas.</p></div>
+        <div><b>02</b><p>Envia o pedido de reserva pelo carrinho. Não há pagamentos online.</p></div>
+        <div><b>03</b><p>A secretaria responde com o preço e combina o levantamento no clube ou num jogo em casa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="personaliza">
+    <div class="wrap">
+      <div class="custom reveal">
+        <div class="custom-copy">
+          <div>
+            <span class="label">Personalização</span>
+            <h2 class="display h2">O teu nome.<br>As nossas <span class="mark"><span>cores</span></span>.</h2>
+            <p class="lead">Experimenta o nome e o número nas costas. A personalização é confirmada pelo clube com o teu pedido.</p>
+          </div>
+          <div class="custom-controls">
+            <div class="kit-colors" role="radiogroup" aria-label="Camisola">
+              <button class="kit-color" role="radio" aria-checked="true" data-kit="principal" style="--c:linear-gradient(90deg,#f7c51a 50%,#12131a 50%)" aria-label="Principal, preta e amarela"></button>
+              <button class="kit-color" role="radio" aria-checked="false" data-kit="alternativa" style="--c:#5b2a8c" aria-label="Alternativa, roxa"></button>
+            </div>
+            <div class="name-input">
+              <label class="sr" for="nameInput">O teu nome</label>
+              <input id="nameInput" maxlength="12" placeholder="O teu nome" autocomplete="off">
+              <label class="sr" for="numInput">Número</label>
+              <input id="numInput" class="num-input" inputmode="numeric" maxlength="2" placeholder="N.º" autocomplete="off">
+              <a class="btn" id="kitBuy" href="produto.html?id=principal-2627">Quero esta</a>
+            </div>
+          </div>
+        </div>
+        <div class="kit-stage" data-kit="principal" id="kitStage"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/live.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+</body>
+</html>

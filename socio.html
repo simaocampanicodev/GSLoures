@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faz-te sócio · GS Loures</title>
+  <meta name="description" content="Inscrição de sócio do Grupo Sportivo de Loures: preenches o formulário, a secretaria recebe o pedido e envia-te os documentos e o valor da quota.">
+  <meta name="theme-color" content="#f2f0e9">
+  <link rel="icon" href="assets/img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="socio">
+<main id="main">
+  <section class="page-hero mono-bg">
+    <div class="wrap">
+      <span class="label">Inscrição de sócio · GS Loures desde 1913</span>
+      <h1 class="display h1">Faz-te <span class="mark"><span>sócio</span></span></h1>
+      <p class="lead">Preenches o formulário, a secretaria recebe o pedido e, quando tiver tudo, envia-te os documentos e o valor da quota. Não pagas nada agora.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap member-grid">
+      <aside class="member-steps reveal">
+        <h2 class="display h3">Como <span class="mark"><span>funciona</span></span></h2>
+        <ol class="steps">
+          <li><b>01</b><span><strong>Preenches o pedido.</strong> Só pedimos o essencial para a secretaria te contactar.</span></li>
+          <li><b>02</b><span><strong>A secretaria recebe-o.</strong> O pedido segue por email para a secretaria do clube.</span></li>
+          <li><b>03</b><span><strong>Recebes os documentos e o valor.</strong> Quando tiver tudo, a secretaria envia-te a ficha de sócio, o que for preciso e o valor da quota.</span></li>
+          <li><b>04</b><span><strong>Pagas e és sócio.</strong> Fica combinado com a secretaria como e onde pagar.</span></li>
+        </ol>
+        <p class="note">Não pedimos NIF nem cartão de cidadão neste formulário. A secretaria indica o que é necessário quando responder. Usamos estes dados só para tratar da tua inscrição.</p>
+        <dl class="contact-list" style="margin-top:28px">
+          <div><dt>Prefere falar?</dt><dd><a href="tel:+351212427925">21 242 7925</a></dd></div>
+          <div><dt>Sede</dt><dd>Rua Professor Luís de Albuquerque, Lt 1, Loja 4, Loures</dd></div>
+        </dl>
+      </aside>
+
+      <div class="member-card reveal">
+        <form id="memberForm" class="form-stack" novalidate>
+          <h2 class="display h3">O teu pedido</h2>
+          <div class="two">
+            <div class="field"><label for="mName">Nome completo</label><input id="mName" name="nome" autocomplete="name" required><span class="err" data-err="mName"></span></div>
+            <div class="field"><label for="mDob">Data de nascimento</label><input id="mDob" name="nascimento" type="date" autocomplete="bday" required><span class="err" data-err="mDob"></span></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="mMail">Email</label><input id="mMail" name="email" type="email" autocomplete="email" required><span class="err" data-err="mMail"></span></div>
+            <div class="field"><label for="mTel">Telemóvel</label><input id="mTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" data-err="mTel"></span></div>
+          </div>
+          <div class="field"><label for="mPlace">Localidade</label><input id="mPlace" name="localidade" autocomplete="address-level2" placeholder="Ex.: Loures, Santo António dos Cavaleiros" required><span class="err" data-err="mPlace"></span></div>
+
+          <div class="guardian" id="guardian" hidden>
+            <p class="note"><strong>Menor de 18 anos.</strong> Precisamos dos dados do encarregado de educação.</p>
+            <div class="two">
+              <div class="field"><label for="gName">Nome do encarregado de educação</label><input id="gName" name="encarregado" autocomplete="off"><span class="err" data-err="gName"></span></div>
+              <div class="field"><label for="gRel">Relação</label><select id="gRel" name="relacao"><option>Pai ou mãe</option><option>Avó ou avô</option><option>Outro familiar</option><option>Tutor legal</option></select></div>
+            </div>
+          </div>
+
+          <div class="field"><label for="mNote">Queres dizer-nos mais alguma coisa? <span class="note">(opcional)</span></label><textarea id="mNote" name="notas" placeholder="Ex.: fui jogador do clube, tenho um filho para inscrever, outra dúvida"></textarea></div>
+          <input class="sr" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label class="consent"><input type="checkbox" id="mOk" required> <span>Aceito que o GS Loures use estes dados só para tratar da minha inscrição de sócio e para me contactar sobre ela.</span></label>
+          <span class="err" data-err="mOk"></span>
+          <button class="btn btn--y btn--block" type="submit">Enviar pedido de sócio <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+
+        <div class="form-done" id="memberDone" hidden tabindex="-1">
+          <span class="label">Pedido pronto</span>
+          <h2 class="display h2" id="doneTitle">Obrigado!</h2>
+          <p class="lead" id="doneText"></p>
+          <ol class="steps">
+            <li><b>01</b><span>A secretaria recebe o teu pedido.</span></li>
+            <li><b>02</b><span>Quando tiver tudo, envia-te os documentos e o valor da quota.</span></li>
+            <li><b>03</b><span>Pagas como combinado e passas a sócio.</span></li>
+          </ol>
+          <div class="hero-ctas">
+            <button class="btn" type="button" id="copyRequest">Copiar o pedido</button>
+            <a class="btn btn--ghost" href="index.html">Voltar ao início</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/live.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+</body>
+</html>

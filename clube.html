@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clube · GS Loures</title>
+  <meta name="description" content="História, modalidades, palmarés, campo e contactos do Grupo Sportivo de Loures, fundado a 13 de agosto de 1913.">
+  <meta name="theme-color" content="#f2f0e9">
+  <link rel="icon" href="assets/img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="clube">
+<main id="main">
+  <section class="page-hero mono-bg">
+    <div class="wrap">
+      <span class="label">Desde 13 de agosto de 1913</span>
+      <h1 class="display h1">113 anos de <span class="mark"><span>Loures</span></span></h1>
+      <p class="lead">Fundado por cerca de 35 lourenses em casa de António Feliciano Bastos, o Grupo Sportivo de Loures é o clube da sede do concelho. Futebol desde o primeiro dia, andebol desde 1978.</p>
+    </div>
+    <img class="page-crest" src="assets/img/emblema.svg" alt="">
+  </section>
+
+  <section class="section section--tight" id="historia">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display h2">A <span class="mark"><span>história</span></span></h2></div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <section class="section section--flush" id="modalidades">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display h2">Moda<wbr>lidades</h2></div>
+      <div class="stack" id="sports"></div>
+    </div>
+  </section>
+
+  <section class="section is-dark mono-bg" id="palmares">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display h2">O <span class="mark"><span>palmarés</span></span></h2><span class="label">11 títulos regionais de seniores</span></div>
+      <div class="trophies reveal" id="trophiesAll"></div>
+      <div class="section-head" style="margin-top:80px"><h3 class="display h3">Formação</h3></div>
+      <div class="trophies reveal" id="youthTitles"></div>
+      <div class="section-head" style="margin-top:80px"><h3 class="display h3">Outras modalidades</h3></div>
+      <div class="trophies reveal" id="otherTitles"></div>
+      <p class="note" style="margin-top:24px">Fontes: ogol (futebol) e Wikipédia (outras modalidades).</p>
+    </div>
+  </section>
+
+  <section class="section" id="contactos">
+    <div class="wrap contact">
+      <div>
+        <span class="label">Sede e secretaria</span>
+        <h2 class="display h2">Fala <span class="mark"><span>connosco</span></span></h2>
+        <p class="lead">Para seres sócio, inscrever um atleta, reservar camisolas ou apoiar o clube.</p>
+        <p><a class="btn btn--y" href="socio.html">Faz-te sócio <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        <dl class="contact-list">
+          <div><dt>Telefone</dt><dd><a href="tel:+351212427925">21 242 7925</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:gslouresclube1913@sapo.pt">gslouresclube1913@sapo.pt</a></dd></div>
+          <div><dt>Sede</dt><dd>Rua Professor Luís de Albuquerque, Lt 1, Loja 4, 2670 Loures</dd></div>
+          <div><dt>Futebol feminino</dt><dd><a href="tel:+351932422979">Vítor Almeida · 932 422 979</a></dd></div>
+          <div><dt>BEF Loures (até aos sub-13)</dt><dd><a href="mailto:efbloures@slbenfica.pt">efbloures@slbenfica.pt</a></dd></div>
+        </dl>
+      </div>
+      <figure class="ground reveal">
+        <img src="assets/img/ref/campo-conde-mendia.jpg" alt="Campo Conde Mendia" loading="lazy">
+        <figcaption><b>Campo Conde Mendia</b><span>Zambujal, Loures · 500 lugares · relvado 100 × 64 m</span></figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/live.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+</body>
+</html>

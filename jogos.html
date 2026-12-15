@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogos e classificação · GS Loures</title>
+  <meta name="description" content="Calendário, resultados e classificação do GS Loures na AF Lisboa 1.ª Divisão 2026/27 e na Taça AF Lisboa.">
+  <meta name="theme-color" content="#f2f0e9">
+  <link rel="icon" href="assets/img/emblema.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="jogos">
+<main id="main">
+  <section class="page-hero is-dark mono-bg">
+    <div class="wrap">
+      <span class="label">AF Lisboa 1.ª Divisão · 2026/27 · após a <span data-jornada></span>.ª jornada</span>
+      <h1 class="display h1">Jogos e <span class="mark"><span>tabela</span></span></h1>
+      <div class="standing" id="standing" style="margin-top:48px"></div>
+      <p class="note" style="margin-top:28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span>Últimos 5 jogos</span><span id="form"></span><span class="updated"><i></i>Atualizado a <span data-updated></span></span></p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="calendario">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display h2">Calendário</h2></div>
+      <div class="tabs" role="group" aria-label="Filtrar jogos">
+        <button class="chip" data-fx="all" aria-pressed="true">Todos</button>
+        <button class="chip" data-fx="next" aria-pressed="false">Por jogar</button>
+        <button class="chip" data-fx="done" aria-pressed="false">Resultados</button>
+        <button class="chip" data-fx="home" aria-pressed="false">Em casa</button>
+        <button class="chip" data-fx="away" aria-pressed="false">Fora</button>
+      </div>
+      <div class="fixtures" id="allFixtures"></div>
+      <p class="note" style="margin-top:20px">Jogos em casa no Campo Conde Mendia, no Zambujal. Horários sujeitos a alteração pela AF Lisboa.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="classificacao" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display h2">Classifi<wbr>cação</h2><span class="updated"><i></i><span data-updated></span></span></div>
+      <div class="table-wrap reveal">
+        <table class="ltable">
+          <thead><tr><th>#</th><th>Equipa</th><th>J</th><th class="hide-s">V</th><th class="hide-s">E</th><th class="hide-s">D</th><th class="hide-s">Golos</th><th>DG</th><th>Pts</th></tr></thead>
+          <tbody id="leagueTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/live.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+</body>
+</html>
