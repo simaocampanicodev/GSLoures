@@ -1,0 +1,41 @@
+name: Atualizar dados do GS Loures
+
+on:
+  schedule:
+    # todos os dias às 08:00 UTC (09:00 em Lisboa no inverno)
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Ler as fontes e reescrever assets/js/live.js
+        run: node tools/atualizar-dados.mjs
+
+      - name: Publicar se houve alterações
+        run: |
+          if git diff --quiet -- assets/js/live.js; then
+            echo "Sem alterações nos dados."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/live.js
+          git commit -m "Atualizar dados desportivos ($(date -u +%Y-%m-%d))"
+          git push
