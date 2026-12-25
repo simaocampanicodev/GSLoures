@@ -5,9 +5,10 @@
          node tools/atualizar-dados.mjs --dry      (só mostra o que mudou)
    Fontes (páginas públicas, lidas uma vez por execução):
      zerozero.pt  -> jogos e horários, plantel (com números), equipa técnica, dirigentes
-     ogol.com.br  -> classificação e presidente
-   O site lê assets/js/live.js por cima do data.js. Se uma fonte falhar ou vier incompleta,
-   o ficheiro NÃO é alterado e o site continua com os últimos dados bons.
+     ogol.com.br  -> classificação (o presidente só dá aviso, nunca muda sozinho)
+   O site lê assets/js/live.js por cima do data.js. Se uma fonte falhar, vier incompleta ou
+   trouxer dados de outra equipa, essa parte fica com os últimos dados bons.
+   As fontes recusam servidores (GitHub, Vercel): isto só funciona a partir de um computador.
    Não precisa de dependências (Node 18 ou mais recente).
    ========================================================= */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -123,38 +124,73 @@ const parseTabela = (html) => {
 const parsePresidente = (html) => (html.match(/<span class="card-data__label">Presidente<\/span><span class="card-data__value">([^<]+)<\/span>/) || [])[1]?.trim() || "";
 
 /* ---------- execução ---------- */
+// lê o data.js já com o live.js por cima: são os dados que o site está a mostrar
 const lerDataAtual = async () => {
-  const code = await readFile(join(root, "assets/js/data.js"), "utf8");
   const sandbox = { window: {} };
-  vm.runInNewContext(code, sandbox);
+  for (const f of ["live.js", "data.js"]) {
+    const code = await readFile(join(root, "assets/js", f), "utf8").catch(() => "");
+    vm.runInNewContext(code, sandbox);
+  }
   return sandbox.window.GSL;
 };
 
+const nomesDe = (sq) => new Set(sq.flatMap(([, l]) => l.map((p) => (Array.isArray(p) ? p[0] : p.n))));
+
+/* cada verificação devolve o motivo para recusar a leitura, ou nada se estiver boa */
+const verJogos = (novos, antes) => {
+  if (novos.length < 25) return `só ${novos.length} jogos lidos`;
+  const lidos = new Map(novos.map((f) => [f.comp + f.h + f.a, f]));
+  const perdidos = antes.FIXTURES.filter((f) => f.s && !lidos.get(f.comp + f.h + f.a)?.s);
+  if (perdidos.length) return `faltam ${perdidos.length} resultados que o site já tem`;
+};
+const verPlantel = ({ squad, staff }, antes) => {
+  const agora = nomesDe(squad), dantes = nomesDe(antes.SQUAD);
+  if (agora.size < 18) return `só ${agora.size} jogadores lidos`;
+  if (!staff.some(([, r]) => /Treinador principal/i.test(r))) return "treinador principal não encontrado";
+  const iguais = [...agora].filter((n) => dantes.has(n)).length;
+  if (iguais < dantes.size / 2) return `só ${iguais} dos ${dantes.size} jogadores atuais aparecem: deve ser o plantel de outra equipa`;
+};
+const verTabela = (table, antes) => {
+  if (table.length < 12) return `só ${table.length} equipas na tabela`;
+  const nos = table.find(([t]) => t === "GS Loures"), dantes = antes.TABLE.find(([t]) => t === "GS Loures");
+  if (!nos) return "GS Loures não está na tabela";
+  if (dantes && nos[2] < dantes[2]) return `a tabela lida tem ${nos[2]} jogos e a do site já tem ${dantes[2]}`;
+};
+
+// uma fonte que falhe não impede as outras: fica com o que o site já tinha
+const ler = async (oque, tarefa, verificar) => {
+  try {
+    const dados = await tarefa();
+    const erro = verificar(dados);
+    if (erro) throw new Error(erro);
+    return { dados };
+  } catch (e) {
+    console.log(`${process.env.GITHUB_ACTIONS ? "::warning::" : "AVISO: "}${oque}: ${e.message}. Ficam os dados anteriores.`);
+    return { falhou: true };
+  }
+};
+
 const main = async () => {
-  const [zzJ, zzP, ogE, ogQ] = await Promise.all([get(SRC.zzJogos), get(SRC.zzPlantel), get(SRC.ogEdicao), get(SRC.ogEquipa)]);
-  const fixtures = parseJogos(zzJ);
-  const { squad, staff } = parsePlantel(zzP);
-  const table = parseTabela(ogE);
-  const president = parsePresidente(ogQ);
-
-  // verificações: se algo vier incompleto, não se mexe nos dados do site
-  const erros = [];
-  if (fixtures.length < 25) erros.push(`só ${fixtures.length} jogos lidos`);
-  const nJog = squad.reduce((n, [, l]) => n + l.length, 0);
-  if (nJog < 18) erros.push(`só ${nJog} jogadores lidos`);
-  if (!staff.some(([, r]) => /Treinador principal/i.test(r))) erros.push("treinador principal não encontrado");
-  if (table.length < 12) erros.push(`só ${table.length} equipas na tabela`);
-  if (!table.some(([t]) => t === "GS Loures")) erros.push("GS Loures não está na tabela");
-  if (erros.length) { console.error("Dados incompletos, nada foi alterado:\n- " + erros.join("\n- ")); process.exit(1); }
-
   const antes = await lerDataAtual();
+  const [rJogos, rPlantel, rTabela] = await Promise.all([
+    ler("Jogos", async () => parseJogos(await get(SRC.zzJogos)), (d) => verJogos(d, antes)),
+    ler("Plantel", async () => parsePlantel(await get(SRC.zzPlantel)), (d) => verPlantel(d, antes)),
+    ler("Classificação", async () => parseTabela(await get(SRC.ogEdicao)), (d) => verTabela(d, antes)),
+  ]);
+  if (rJogos.falhou && rPlantel.falhou && rTabela.falhou) throw new Error("nenhuma fonte pôde ser lida, nada foi alterado");
+
+  const fixtures = rJogos.dados || antes.FIXTURES;
+  const squad = rPlantel.dados?.squad.map(([g, l]) => [g, l.map((p) => [p.n, p.age, p.nat || undefined, p.num || undefined])]) || antes.SQUAD;
+  const staff = rPlantel.dados?.staff || antes.STAFF;
+  const table = rTabela.dados || antes.TABLE;
   const hoje = new Date();
-  const updated = `${String(hoje.getDate()).padStart(2, "0")}/${String(hoje.getMonth() + 1).padStart(2, "0")}/${hoje.getFullYear()}`;
-  const live = { updated, president, fixtures, squad: squad.map(([g, l]) => [g, l.map((p) => [p.n, p.age, p.nat || undefined, p.num || undefined])]), staff, table };
+  const dia = `${String(hoje.getDate()).padStart(2, "0")}/${String(hoje.getMonth() + 1).padStart(2, "0")}/${hoje.getFullYear()}`;
+  // a data só avança quando os jogos e a classificação são mesmo de hoje
+  const updated = rJogos.falhou || rTabela.falhou ? antes.UPDATED : dia;
+  const live = { updated, fixtures, squad, staff, table };
 
   /* o que mudou (para o registo) */
-  const nomes = (sq) => new Set(sq.flatMap(([, l]) => l.map((p) => (Array.isArray(p) ? p[0] : p.n))));
-  const A = nomes(antes.SQUAD), B = nomes(squad);
+  const A = nomesDe(antes.SQUAD), B = nomesDe(squad);
   const entram = [...B].filter((x) => !A.has(x)), saem = [...A].filter((x) => !B.has(x));
   const treinadorAntes = (antes.STAFF.find(([, r]) => /Treinador principal/i.test(r)) || [])[0];
   const treinadorAgora = (staff.find(([, r]) => /Treinador principal/i.test(r)) || [])[0];
@@ -163,9 +199,10 @@ const main = async () => {
   const horaAntes = new Map(antes.FIXTURES.map((f) => [f.date + f.h + f.a, f.time]));
   const horas = fixtures.filter((f) => !f.s && horaAntes.get(f.date + f.h + f.a) !== f.time);
   const posAntes = antes.TABLE.findIndex((r) => r[0] === "GS Loures") + 1, posAgora = table.findIndex((r) => r[0] === "GS Loures") + 1;
-  console.log(`Fontes lidas: ${fixtures.length} jogos, ${nJog} jogadores, ${staff.length} elementos de staff, ${table.length} equipas na tabela.`);
+  console.log(`Dados: ${fixtures.length} jogos, ${B.size} jogadores, ${staff.length} elementos de staff, ${table.length} equipas na tabela.`);
   console.log(`Treinador: ${treinadorAntes} -> ${treinadorAgora}${treinadorAntes === treinadorAgora ? " (igual)" : " (MUDOU)"}`);
-  console.log(`Presidente: ${antes.CLUB.president} -> ${president || "(não lido)"}`);
+  const president = await get(SRC.ogEquipa).then(parsePresidente).catch(() => "");
+  if (president && president !== antes.CLUB.president) console.log(`AVISO: o ogol indica ${president} como presidente e o site tem ${antes.CLUB.president}. Se for verdade, muda-se em data.js.`);
   console.log(`Plantel: entram ${entram.join(", ") || "ninguém"}; saem ${saem.join(", ") || "ninguém"}`);
   console.log(`Resultados novos ou alterados: ${novosRes.map((f) => `${f.h} ${f.s} ${f.a}`).join("; ") || "nenhum"}`);
   console.log(`Horários que mudaram: ${horas.length}`);

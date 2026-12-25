@@ -1,9 +1,8 @@
 name: Atualizar dados do GS Loures
 
 on:
-  schedule:
-    # todos os dias às 08:00 UTC (09:00 em Lisboa no inverno)
-    - cron: "0 8 * * *"
+  # só à mão: o zerozero e o ogol recusam os servidores do GitHub (erro 403).
+  # A atualização diária corre num computador, ver tools/LEIA-ME.md
   workflow_dispatch:
 
 permissions:

@@ -7,6 +7,7 @@
     "dev": "node serve.mjs",
     "start": "node serve.mjs",
     "atualizar": "node tools/atualizar-dados.mjs",
-    "atualizar:dry": "node tools/atualizar-dados.mjs --dry"
+    "atualizar:dry": "node tools/atualizar-dados.mjs --dry",
+    "publicar": "node tools/publicar-dados.mjs"
   }
 }
