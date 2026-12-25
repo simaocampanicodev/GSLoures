@@ -16,8 +16,10 @@ node tools/publicar-dados.mjs
 Traz a última versão do repositório, atualiza os dados e envia só o `live.js`. A Vercel publica o site a seguir. A pasta tem de estar no ramo `main`.
 
 - **Tem de correr num computador.** O zerozero e o ogol recusam servidores (GitHub Actions, Vercel) com o erro 403.
-- Para correr sozinho todos os dias no Windows, com o PC ligado:
-  `schtasks /Create /SC DAILY /ST 09:00 /TN "GSLoures atualizar dados" /TR "node C:\caminho\GSLoures\tools\publicar-dados.mjs"`
+- Para correr sozinho todos os dias no Windows, cola isto uma vez na linha de comandos (muda a pasta). Se o PC estiver desligado às 09:00, corre quando voltar a ligar:
+  ```
+  powershell -NoProfile -Command "Register-ScheduledTask -TaskName 'GSLoures atualizar dados' -Trigger (New-ScheduledTaskTrigger -Daily -At 09:00) -Settings (New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries) -Action (New-ScheduledTaskAction -Execute (Get-Command node).Source -Argument 'tools\publicar-dados.mjs' -WorkingDirectory 'C:\caminho\GSLoures')"
+  ```
 - Para parar: `schtasks /Delete /TN "GSLoures atualizar dados"`
 - O que NÃO se atualiza sozinho: presidente (só aparece um aviso se o ogol indicar outro), camisolas, parceiros, fotografias, notícias do estádio (`STADIUM` em data.js) e palmarés. Vêm do Facebook do clube e da imprensa.
 
